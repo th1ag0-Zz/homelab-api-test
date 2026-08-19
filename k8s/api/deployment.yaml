@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: homelab-api
+  namespace: homelab
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: homelab-api
+
+  template:
+    metadata:
+      labels:
+        app: homelab-api
+
+    spec:
+      containers:
+        - name: api
+          image: homelab-api:1.0.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 3000
+
+          envFrom:
+            - secretRef:
+                name: api-secret

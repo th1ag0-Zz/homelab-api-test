@@ -1,0 +1,24 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: homelab-api-migration
+  namespace: homelab
+spec:
+  backoffLimit: 3
+
+  template:
+    metadata:
+      labels:
+        app: homelab-api-migration
+
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: migration
+          image: homelab-api-migration:1.0.1
+          imagePullPolicy: IfNotPresent
+
+          envFrom:
+            - secretRef:
+                name: api-secret
